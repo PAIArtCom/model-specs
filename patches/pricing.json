@@ -30,28 +30,40 @@
     "_note": "Paid Standard pricing: $0.25/M text/image/video input tokens, $1.50/M text/thinking output tokens, and $30/M image output tokens; Google publishes the 1K image equivalent as $0.0336. The distinct image-token rate comes from LiteLLM's output_cost_per_image_token field. Source: https://ai.google.dev/gemini-api/docs/pricing (2026-09-04)"
   },
 
+  "gemini-4-neon": {
+    "provider": "gemini",
+    "platform": "gemini",
+    "mode": "chat",
+    "input_cost_per_token": 0.000003,
+    "output_cost_per_token": 0.000015,
+    "cache_read_input_token_cost": 1.5e-7,
+    "max_input_tokens": 1048576,
+    "max_output_tokens": 1048576,
+    "_note": "Standard tier pricing ($3/M input, $15/M output including thinking tokens, $0.15/M implicit cache read). Unified 1,048,576-token context window; max output is 65,536 synchronous or up to 1,048,576 with long decode, matching the other Gemini 4 patches. Source: https://ai.google.dev/gemini-api/docs/pricing and https://ai.google.dev/gemini-api/docs/models/gemini-4-neon (2026-12-01)"
+  },
+
   "gemini-4-carbon": {
     "provider": "gemini",
     "platform": "gemini",
     "mode": "chat",
-    "input_cost_per_token": 0.000002,
-    "output_cost_per_token": 0.00001,
-    "cache_read_input_token_cost": 1e-7,
+    "input_cost_per_token": 0.000004,
+    "output_cost_per_token": 0.00002,
+    "cache_read_input_token_cost": 2e-7,
     "max_input_tokens": 1048576,
     "max_output_tokens": 1048576,
-    "_note": "Standard tier intro pricing ($2/M in, $10/M out, $0.10/M cache read through 2026-11-30; $4/M in, $20/M out, $0.20/M cache read starting 2026-12-01). Source: https://ai.google.dev/gemini-api/docs/pricing (2026-11-18)"
+    "_note": "Standard tier pricing after the introductory period ended on 2026-11-30: $4/M in, $20/M out, $0.20/M cache read starting 2026-12-01 (intro rates were $2/M, $10/M, $0.10/M). Updated on expiry rather than assuming the announced rate. Source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon (2026-12-01)"
   },
 
   "gemini-4-argon": {
     "provider": "gemini",
     "platform": "gemini",
     "mode": "chat",
-    "input_cost_per_token": 0.000002,
-    "output_cost_per_token": 0.00001,
-    "cache_read_input_token_cost": 1e-7,
+    "input_cost_per_token": 0.000004,
+    "output_cost_per_token": 0.00002,
+    "cache_read_input_token_cost": 2e-7,
     "max_input_tokens": 1048576,
     "max_output_tokens": 1048576,
-    "_note": "Standard tier intro pricing ($2/M in, $10/M out, $0.10/M cache read through 2026-11-30; $4/M in, $20/M out, $0.20/M cache read starting 2026-12-01). Source: https://ai.google.dev/gemini-api/docs/pricing (2026-11-18)"
+    "_note": "Standard tier pricing after the introductory period ended on 2026-11-30: $4/M in, $20/M out, $0.20/M cache read starting 2026-12-01 (intro rates were $2/M, $10/M, $0.10/M). Updated on expiry rather than assuming the announced rate. Source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon (2026-12-01)"
   },
 
   "gemini-4-hydrogen": {

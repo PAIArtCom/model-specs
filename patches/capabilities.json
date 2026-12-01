@@ -13,6 +13,22 @@
     "web_search": true,
     "_note": "Source: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview (2026-05-31)"
   },
+  "gemini-4-neon": {
+    "audio_input": true,
+    "computer_use": true,
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "pdf_input": true,
+    "prompt_caching": true,
+    "reasoning": true,
+    "response_schema": true,
+    "system_messages": true,
+    "tool_choice": true,
+    "video_input": true,
+    "vision": true,
+    "web_search": true,
+    "_note": "Copied from sibling gemini-4-carbon; the Gemini 4 Neon model doc confirms text/image/video/audio/PDF input, context caching, code execution, computer use, and agentic video understanding. Source: https://ai.google.dev/gemini-api/docs/models/gemini-4-neon (2026-12-01)"
+  },
   "gemini-4-argon": {
     "audio_input": true,
     "computer_use": true,

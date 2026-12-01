@@ -33,6 +33,10 @@ shipped, and the merge stays reproducible.
   selling price is your business policy — keep it in your own app.
 - **Which models a given product chooses to sell.** That's product config, not a
   community fact. Keep served-model lists in your own project.
+- **Upstream-only metadata that has no normalized contract yet.** Newer LiteLLM
+  fields such as additional `supports_*` flags and priority/flex image-token rates
+  stay in `upstream/litellm/`; emitting them in `dist/catalog.json` requires a
+  build mapping, schema field, and documented unit first.
 
 ## Consuming the catalog
 
