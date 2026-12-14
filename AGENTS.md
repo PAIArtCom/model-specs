@@ -83,9 +83,9 @@ even when the list itself didn't change — the field means "verified on", not
 | Client | Authoritative source | How to check |
 |---|---|---|
 | `claude-code` | [code.claude.com/docs/en/model-config](https://code.claude.com/docs/en/model-config) + [platform.claude.com models overview](https://platform.claude.com/docs/en/about-claude/models/overview) | model-config gives aliases and minimum CLI versions; the overview gives the current + legacy id lists. Record minimum CLI versions in `description`. Exclude Bedrock/Vertex/Foundry ids and non-GA models. |
-| `codex` | [`codex-rs/models-manager/models.json`](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) on `main` | Read the `visibility` field per entry: `list` = offered in the picker, `hide` = still accepted by name but not shown. Omit internal-only entries such as `codex-auto-review`. A model set that looks unchanged can still have moved between `list` and `hide` — diff the file across commits (see below). |
+| `codex` | [`codex-rs/models-manager/models.json`](https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json) on `main` + [developers.openai.com/codex/models](https://developers.openai.com/codex/models) | Read the `visibility` field per entry: `list` = offered in the picker, `hide` = still accepted by name but not shown. Omit internal-only entries such as `codex-auto-review`. Cross-check the Codex models doc for ChatGPT-auth retirements that may still appear in the bundled fallback catalog, and diff `models.json` across commits (see below). |
 | `antigravity` | [antigravity.google/docs/models](https://antigravity.google/docs/models) | Model availability varies by subscription tier; list the union. |
-| `google-flow` | [labs.google/fx/tools/flow](https://labs.google/fx/tools/flow) + Gemini API docs | Staged rollout and region-gated; note that in `description`. |
+| `google-flow` | [Google Flow Help (models & supported features)](https://support.google.com/flow/answer/16352836?hl=en) + [labs.google/fx/tools/flow](https://labs.google/fx/tools/flow) + Gemini API docs | Staged rollout and region-gated; note that in `description`. |
 
 For `codex`, the file changes more often than the visible model set, so check the
 path's history and compare specific commits rather than trusting `main` alone:
@@ -130,14 +130,18 @@ when they lapse — the data just goes quietly wrong. Known dates:
 
 | Date | Action |
 |---|---|
-| 2026-09-30 | `gemini-omni-flash-preview` retires — replaced by GA `gemini-omni-1.2-flash` in `clients/google-flow.json` |
-| 2026-10-14 | GPT-5.5 retirement from Codex postponed (`retirement_at: null`) — remains in picker with upgrade recommendation to `gpt-6-sol` |
-| 2026-11-18 | Antigravity removes `claude-sonnet-4-6`, `claude-opus-4-6`, and `gpt-oss-120b` (postponed from 2026-11-02) — re-check its model list and remove those ids upon deprecation |
-| 2026-11-30 | Claude API retires `claude-sonnet-4-5-20250929` — remove it from `clients/claude-code.json`; replacement: `claude-sonnet-5-5` |
-| 2026-11-30 | Gemini 4 Carbon and Gemini 4 Argon introductory pricing ends — re-check upstream and patches for December 1, 2026 rates |
-| 2026-12-31 | Gemini 3.8 Flash introductory pricing ends — re-check upstream for the January 1, 2027 rates |
+| 2026-12-15 | Gemini API deprecates `gemini-4-argon` (auto-routes to `gemini-4-carbon`) and shuts down `lyria-realtime-exp` — re-check `clients/antigravity.json` and `patches/pricing.json` |
+| 2026-12-18 | Gemini API shuts down `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts`, and `gemini-2.5-pro-preview-tts` — re-check lifecycle metadata; replacements: `gemini-3.8-flash-tts` / `gemini-3.8-flash-lite-tts` |
+| 2026-12-22 | Google Flow retires Nano Banana Pro (`gemini-3-pro-image`) — remove it from `clients/google-flow.json` |
+| 2026-12-23 | Codex auto-switches `gpt-5.6-sol` (`gpt-6.2-sol`) and `gpt-5.6-terra` (`gpt-6.1-terra`) — re-check `clients/codex.json` and remove retired ids |
+| 2026-12-31 | Gemini 3.8 Flash introductory pricing ends — re-check upstream for the January 1, 2027 rates; also re-check OpenAI Law/Rosalind/Healthcare promotional pricing |
 | 2027-01-06 | OpenAI API shuts down `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts-2025-03-20`, and `gpt-4o-mini-tts-2025-12-15` — re-check lifecycle metadata; replacement: `gpt-realtime-2.1-mini` |
-| 2027-04-01 | OpenAI API shuts down `gpt-5.3-codex`, `gpt-5.1`, and `gpt-5.4-nano` — re-check lifecycle metadata; replacements: `gpt-6-sol` and `gpt-6-luna` |
+| 2027-01-12 | Gemini 4 cache write pricing takes effect (1.25× base input rate across Gemini 4 models) — re-check upstream and `patches/pricing.json` |
+| 2027-01-14 | OpenAI API shuts down `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and `gpt-4.1-mini` — re-check lifecycle metadata; replacement: `gpt-6-luna` |
+| 2027-01-22 | Claude API retires `claude-opus-4-5-20251101` — remove it from `clients/claude-code.json`; replacement: `claude-opus-5-5` |
+| 2027-02-28 | OpenAI promotional Ultrafast pricing for `gpt-6.2-astra` and `gpt-6.2-sol` ends (6× Standard starting March 1, 2027) — re-check upstream rates |
+| 2027-04-01 | OpenAI API shuts down `gpt-5.3-codex`, `gpt-5.1`, and `gpt-5.4-nano` — re-check lifecycle metadata; replacements: `gpt-6.2-sol` and `gpt-6-luna` |
+| 2027-06-01 | OpenAI API shuts down `gpt-realtime-2` and `gpt-live-1` — re-check lifecycle metadata; replacements: `gpt-realtime-2.1` and `gpt-live-1.1` |
 
 When you learn a future date, add a row here in the same commit.
 

@@ -61,9 +61,10 @@
     "input_cost_per_token": 0.000004,
     "output_cost_per_token": 0.00002,
     "cache_read_input_token_cost": 2e-7,
+    "deprecation_date": "2026-12-15",
     "max_input_tokens": 1048576,
     "max_output_tokens": 1048576,
-    "_note": "Standard tier pricing after the introductory period ended on 2026-11-30: $4/M in, $20/M out, $0.20/M cache read starting 2026-12-01 (intro rates were $2/M, $10/M, $0.10/M). Updated on expiry rather than assuming the announced rate. Source: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon (2026-12-01)"
+    "_note": "Standard tier pricing ($4/M in, $20/M out, $0.20/M cache read) and deprecation_date 2026-12-15 (effective 2026-12-15, Gemini API requests automatically route to gemini-4-carbon at Gemini 4 Carbon rates). Sources: https://ai.google.dev/gemini-api/docs/pricing#gemini-4-argon and https://ai.google.dev/gemini-api/docs/deprecations (2026-12-14)"
   },
 
   "gemini-4-hydrogen": {
@@ -138,17 +139,5 @@
     "max_input_tokens": 131072,
     "max_output_tokens": 131072,
     "_note": "Open-weight model (Apache 2.0). No official API pricing — not served via OpenAI API, deployed via self-hosting or third parties. Source: https://platform.openai.com/docs/models/gpt-oss-120b (2026-05-31)"
-  },
-
-  "watsonx/bigscience/mt0-xxl-13b": {
-    "input_cost_per_token": 5e-7,
-    "output_cost_per_token": 2e-6,
-    "_note": "LiteLLM upstream stores per-1K-token prices in the per-token field (off by 1000x): 0.0005→5e-7, 0.002→2e-6. Official IBM WatsonX: $0.50/M input, $2.00/M output. Source: https://cloudprice.net/models/watsonx/bigscience/mt0-xxl-13b (2026-06-01, sourced from IBM docs)"
-  },
-
-  "watsonx/core42/jais-13b-chat": {
-    "input_cost_per_token": 5e-7,
-    "output_cost_per_token": 2e-6,
-    "_note": "LiteLLM upstream stores per-1K-token prices in the per-token field (off by 1000x): 0.0005→5e-7, 0.002→2e-6. Official IBM WatsonX: $0.50/M input, $2.00/M output. Source: https://cloudprice.net/models/watsonx/core42/jais-13b-chat (2026-06-01, sourced from IBM docs)"
   }
 }

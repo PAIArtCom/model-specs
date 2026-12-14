@@ -1,16 +1,14 @@
 {
   "client": "google-flow",
-  "description": "Model ids represented by Google Flow's web-based AI filmmaking and image-generation client. Includes the Nano Banana image family (legacy, current, 2.1, Pro, and Lite) and the Veo 3.1 and Gemini Omni Flash (v1.2 GA) video families. Availability varies by region, Google AI subscription tier, and staged rollout; this is not the complete Gemini API or Vertex AI catalog. Source: Google Flow and Gemini API documentation. Imagen models are intentionally excluded because Google has announced their shutdown on 2026-08-17.",
+  "description": "Model ids represented by Google Flow's web-based AI filmmaking and image-generation client. Video models are Omni Flash 1.2 (gemini-omni-1.2-flash) and Veo 3.1 Lite (veo-3.1-lite-generate-preview); image models are Nano Banana 3 (gemini-nano-banana-3), Nano Banana 2.1 (gemini-nano-banana-2.1), Nano Banana 2 Lite (gemini-3.1-flash-lite-image), and Nano Banana Pro (gemini-3-pro-image, Google AI Ultra only, scheduled to retire on 2026-12-22). Availability varies by region, Google AI subscription tier, and staged rollout; this is not the complete Gemini API or Vertex AI catalog. Sources: https://support.google.com/flow/answer/16352836?hl=en, https://support.google.com/flow/answer/16729550?hl=en, and https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3 (checked 2026-12-14). Veo 3.1 Quality, Veo 3.1 Fast, Omni Flash 1.1, Nano Banana 2, and Imagen models are excluded as retired or no longer offered in Google Flow.",
   "homepage": "https://labs.google/fx/tools/flow",
-  "updated": "2026-11-18",
+  "updated": "2026-12-14",
   "models": [
     "gemini-3-pro-image",
-    "gemini-3.1-flash-image",
     "gemini-3.1-flash-lite-image",
     "gemini-nano-banana-2.1",
+    "gemini-nano-banana-3",
     "gemini-omni-1.2-flash",
-    "veo-3.1-fast-generate-001",
-    "veo-3.1-generate-001",
     "veo-3.1-lite-generate-preview"
   ]
 }

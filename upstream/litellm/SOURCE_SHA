@@ -1,6 +1,6 @@
 # Provenance of upstream/litellm/prices.json — written by scripts/sync.mjs.
 # Do not edit by hand. Format: key=value, one per line.
-source=https://raw.githubusercontent.com/BerriAI/litellm/28e772f1b287a70a3bc890f546d645b6e024ffd0/model_prices_and_context_window.json
-commit=28e772f1b287a70a3bc890f546d645b6e024ffd0
-fetched_at=2026-12-01T06:23:54.725Z
-content_sha256=01994d14282d72491b80bf2579b1995a247851a7055b0ad69b67482706f0fe78
+source=https://raw.githubusercontent.com/BerriAI/litellm/343ab6a568a4d18fea10dcbc9dceedcc00d31f91/model_prices_and_context_window.json
+commit=343ab6a568a4d18fea10dcbc9dceedcc00d31f91
+fetched_at=2026-12-14T04:19:20.184Z
+content_sha256=2f9ea8b298344c6878e44f5c3c9bceaaaeb75762986e44d5957002015864be63
