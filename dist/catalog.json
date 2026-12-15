@@ -1,10 +1,10 @@
 {
-  "version": "f6ae0060d240",
-  "generated_at": "2026-12-14T04:19:20.184Z",
+  "version": "840a1b627a69",
+  "generated_at": "2026-12-15T01:45:39.626Z",
   "upstream": {
     "source": "litellm",
-    "sha": "343ab6a568a4d18fea10dcbc9dceedcc00d31f91",
-    "fetched_at": "2026-12-14T04:19:20.184Z"
+    "sha": "abe3ef3376b10c83360ce9ab87218129b24e2da4",
+    "fetched_at": "2026-12-15T01:45:39.626Z"
   },
   "models": {
     "abliteration/abliterated-model": {
@@ -81936,6 +81936,7 @@
         "search_context_size_low": 0.0025,
         "search_context_size_medium": 0.0025
       },
+      "deprecation_date": "2026-12-16",
       "max_input_tokens": 1048576,
       "max_output_tokens": 131072,
       "capabilities": {
@@ -81992,6 +81993,7 @@
         "search_context_size_low": 0.0025,
         "search_context_size_medium": 0.0025
       },
+      "deprecation_date": "2026-12-16",
       "max_input_tokens": 1048576,
       "max_output_tokens": 131072,
       "capabilities": {
@@ -113119,6 +113121,34 @@
         "audio_input": true,
         "system_messages": true,
         "video_input": true
+      },
+      "source": "litellm"
+    },
+    "vertex_ai/gemini-transcribe-1": {
+      "provider": "vertex_ai",
+      "platform": "gemini",
+      "mode": "audio_transcription",
+      "input_cost_per_token": 0.00000125,
+      "output_cost_per_token": 0.0000075,
+      "input_cost_per_audio_token": 0.00000125,
+      "max_input_tokens": 1048576,
+      "max_output_tokens": 262144,
+      "capabilities": {
+        "audio_input": true
+      },
+      "source": "litellm"
+    },
+    "vertex_ai/gemini-transcribe-live-1": {
+      "provider": "vertex_ai",
+      "platform": "gemini",
+      "mode": "audio_transcription",
+      "input_cost_per_token": 0.0000025,
+      "output_cost_per_token": 0.000015,
+      "input_cost_per_audio_token": 0.0000025,
+      "max_input_tokens": 32768,
+      "max_output_tokens": 8192,
+      "capabilities": {
+        "audio_input": true
       },
       "source": "litellm"
     },
